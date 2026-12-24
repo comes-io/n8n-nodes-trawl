@@ -48,7 +48,7 @@ Pick the scrap from a searchable list, or paste its ID (24 hex characters).
 
 ### Parameters
 
-**Parameters** lets one scrap serve many inputs. Give a JSON object (or an expression that returns one). The keys must match the scrap's stored parameter keys exactly (normally `TRAWL.<name>`), and all of them are required. A mismatch fails the run with a 422. A scrap with no parameters ignores them. With **Wait for Result** off the body is not checked up front, so a wrong key fails the run later. `TRAWL.url` can never be overridden.
+**Parameters** lets one scrap serve many inputs. Give a JSON object (or an expression that returns one). The keys must match the scrap's stored parameter keys exactly (normally `TRAWL.<name>`), and all of them are required. A mismatch fails the run with a 422. A scrap with no parameters ignores them. With **Wait for Result** off, the 422 comes at once and nothing is queued. `TRAWL.url` can never be overridden.
 
 ```json
 { "TRAWL.city": "Paris", "TRAWL.limit": 20 }
